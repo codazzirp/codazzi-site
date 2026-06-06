@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codazzi</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url('background.jpg');
+background-size:cover;
+background-position:center;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+}
+
+.card{
+position:relative;
+z-index:1;
+width:380px;
+padding:30px;
+border-radius:25px;
+background:rgba(20,20,20,.7);
+backdrop-filter:blur(10px);
+text-align:center;
+border:1px solid #ff6a00;
+box-shadow:0 0 30px rgba(255,106,0,.4);
+}
+
+.avatar{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #ff6a00;
+}
+
+h1{
+color:white;
+margin-top:15px;
+}
+
+.country{
+color:#bbb;
+margin:10px 0 20px;
+}
+
+.btn{
+display:inline-block;
+margin:5px;
+padding:10px 20px;
+background:#ff6a00;
+color:white;
+text-decoration:none;
+border-radius:10px;
+}
+
+.game{
+background:#111;
+color:white;
+padding:10px;
+margin-top:10px;
+border-radius:10px;
+}
+
+.status{
+margin-top:20px;
+color:white;
+}
+
+.views{
+margin-top:20px;
+color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="card">
+
+<img src="perfil.jpg" class="avatar">
+
+<h1>Codazzi</h1>
+
+<div class="country">🇧🇷 Brasil</div>
+
+<a class="btn" href="https://www.twitch.tv/codazzii" target="_blank">Twitch</a>
+
+<a class="btn" href="https://x.com/codazzirp" target="_blank">X</a>
+
+<div class="status" id="discord">
+Carregando Discord...
+</div>
+
+<div class="game">🎮 FiveM</div>
+<div class="game">🎯 Valorant</div>
+<div class="game">⚽ EA SPORTS FC 26</div>
+
+<div class="views">
+👁️ <span id="views">0</span> visualizações
+</div>
+
+</div>
+
+<script>
+
+let views = localStorage.getItem("views") || 0;
+views++;
+localStorage.setItem("views", views);
+document.getElementById("views").innerText = views;
+
+fetch("https://api.lanyard.rest/v1/users/760996825230213181")
+.then(r => r.json())
+.then(data => {
+
+let status = data.data.discord_status;
+
+let texto = "⚫ Offline";
+
+if(status === "online") texto = "🟢 Online";
+if(status === "idle") texto = "🌙 Ausente";
+if(status === "dnd") texto = "⛔ Não Perturbe";
+
+document.getElementById("discord").innerHTML =
+"Discord: " + texto;
+
+});
+
+</script>
+
+</body>
+</html>
